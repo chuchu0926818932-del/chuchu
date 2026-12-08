@@ -7,7 +7,7 @@ const normalize = (value: string) => value.toLocaleLowerCase("zh-Hant").replace(
 test("2026-12-04 daily batch registers 30 complete, safe, and strictly unique topics", () => {
   const dailyTopics = topics.filter((topic) => topic.id.startsWith("D20261204-"));
   assert.equal(dailyTopics.length, 30);
-  assert.equal(topics.length, 2690);
+  assert.equal(topics.length, 2720);
   const categories = new Map<string, number>();
   const formulas = new Map<string, number>();
   for (const topic of dailyTopics) {
