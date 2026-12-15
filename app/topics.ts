@@ -94,6 +94,7 @@ import { dailyTopics20261210 } from "./daily-topics-2026-12-10";
 import { dailyTopics20261211 } from "./daily-topics-2026-12-11";
 import { dailyTopics20261212 } from "./daily-topics-2026-12-12";
 import { dailyTopics20261214 } from "./daily-topics-2026-12-14";
+import { dailyTopics20261215 } from "./daily-topics-2026-12-15";
 import { foundationalTopics } from "./foundational-topics";
 
 export type Topic = {
@@ -345,6 +346,7 @@ topics.push(...dailyTopics20261210);
 topics.push(...dailyTopics20261211);
 topics.push(...dailyTopics20261212);
 topics.push(...dailyTopics20261214);
+topics.push(...dailyTopics20261215);
 export const firstBatchTopicIds = new Set(firstBatchTopics.map((topic) => topic.id));
 export const sharedTopicIds = new Set(topics.map((topic) => topic.id));
 
