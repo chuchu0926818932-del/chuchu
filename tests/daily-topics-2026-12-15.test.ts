@@ -4,7 +4,7 @@ import { topics } from "../app/topics";
 const normalize = (v: string) => v.toLocaleLowerCase("zh-Hant").replace(/[^\p{L}\p{N}]/gu, "");
 test("2026-12-15 registers a complete, safe and unique daily batch", () => {
   const batch = topics.filter((t) => t.id.startsWith("D20261215-"));
-  assert.equal(batch.length, 30); assert.equal(topics.length, 2930);
+  assert.equal(batch.length, 30); assert.equal(topics.length, 2960);
   for (const category of ["女性成長", "金錢價值觀", "親子關係"]) assert.equal(batch.filter((t) => t.category === category).length, 10);
   assert.equal(new Set(batch.map((t) => t.formula)).size, 8);
   for (const field of ["title", "hook", "scene", "explain", "singleCta"] as const) {
