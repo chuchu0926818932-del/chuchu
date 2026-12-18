@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { FileBlob, SpreadsheetFile } from "@oai/artifact-tool";
+import { dailyTopics20261218 } from "../app/daily-topics-2026-12-18";
+import { assertMarkdownMatchesTopics, assertWorksheetMatchesTopics } from "./daily-batch-2026-11-08-validation";
+
+const dir = "C:\\Users\\USER\\Desktop\\短影音企劃網站\\每日新增企劃";
+const date = "2026-12-18";
+assertMarkdownMatchesTopics(await readFile(`${dir}\\${date}_30-topics.md`, "utf8"), dailyTopics20261218);
+const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}\\${date}_30-topics.xlsx`));
+const sheet = workbook.worksheets.items[0];
+const used = sheet.getUsedRange(true)?.values ?? [];
+assert.equal(workbook.worksheets.items.length, 1);
+assert.equal(sheet.name, `每日新增_${date}`);
+assert.equal(used.length, 33);
+assert.equal(used[3]?.[0], "D20261218-01");
+assert.equal(used[32]?.[0], "D20261218-30");
+assertWorksheetMatchesTopics(used, dailyTopics20261218);
+const errors = await workbook.inspect({ kind: "match", searchTerm: "#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!", options: { useRegex: true, maxResults: 50 }, summary: "formula scan" });
+assert.equal(errors.ndjson.includes("Cell search matched 0 entries."), true);
