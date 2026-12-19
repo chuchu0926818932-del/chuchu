@@ -6,7 +6,7 @@ const normalize = (value: string) => value.toLocaleLowerCase("zh-Hant").replace(
 
 test("2026-12-18 registers a complete, safe and unique daily batch", () => {
   const batch = topics.filter((topic) => topic.id.startsWith("D20261218-"));
-  assert.equal(batch.length, 30); assert.equal(topics.length, 2990);
+  assert.equal(batch.length, 30); assert.equal(topics.length, 3020);
   for (const category of ["女性成長", "金錢價值觀", "親子關係"]) assert.equal(batch.filter((topic) => topic.category === category).length, 10);
   for (const field of ["title", "hook", "scene", "explain", "singleCta"] as const) {
     const values = batch.map((topic) => normalize(topic[field]));
